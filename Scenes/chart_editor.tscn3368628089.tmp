@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dx4y5p8jj07cq"]
+
+[ext_resource type="Script" uid="uid://bimn6864350t1" path="res://Scripts/chart_editor.gd" id="1_4lyk4"]
+[ext_resource type="Script" uid="uid://cdfuwc6xhtxng" path="res://Scripts/chart_loader.gd" id="1_r6i3t"]
+[ext_resource type="Script" uid="uid://b8nplt8los1kv" path="res://Scripts/chart_reader.gd" id="2_waa0i"]
+[ext_resource type="Texture2D" uid="uid://4wiroce7rqlb" path="res://Assets/PNG/LeftArrow.png" id="4_2fxcd"]
+[ext_resource type="Texture2D" uid="uid://bcbtlmal1wj4v" path="res://Assets/PNG/DownArrow.png" id="5_1l7v0"]
+[ext_resource type="Texture2D" uid="uid://cr08mcyaa1ony" path="res://Assets/PNG/UpArrow.png" id="6_ye8o6"]
+[ext_resource type="Texture2D" uid="uid://dfj8i47nbrge3" path="res://Assets/PNG/RightArrow.png" id="7_d5rlr"]
+
+[node name="Chart_Editor" type="Control" unique_id=414182703]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4lyk4")
+
+[node name="ChartLoader" type="Node" parent="." unique_id=78465195]
+script = ExtResource("1_r6i3t")
+
+[node name="ChartReader" type="Node" parent="." unique_id=322949411]
+script = ExtResource("2_waa0i")
+arrows = Array[CompressedTexture2D]([ExtResource("4_2fxcd"), ExtResource("5_1l7v0"), ExtResource("6_ye8o6"), ExtResource("7_d5rlr")])
+
+[node name="ArrowsPool" type="Node2D" parent="." unique_id=204670266]

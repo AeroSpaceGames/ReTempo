@@ -1,0 +1,386 @@
+[gd_scene format=3 uid="uid://dx4y5p8jj07cq"]
+
+[ext_resource type="Script" uid="uid://bimn6864350t1" path="res://Scripts/chart_editor.gd" id="1_4lyk4"]
+[ext_resource type="Script" uid="uid://b8nplt8los1kv" path="res://Scripts/chart_reader.gd" id="2_waa0i"]
+[ext_resource type="Texture2D" uid="uid://4wiroce7rqlb" path="res://Assets/PNG/LeftArrow.png" id="4_2fxcd"]
+[ext_resource type="Texture2D" uid="uid://bcbtlmal1wj4v" path="res://Assets/PNG/DownArrow.png" id="5_1l7v0"]
+[ext_resource type="Texture2D" uid="uid://cr08mcyaa1ony" path="res://Assets/PNG/UpArrow.png" id="6_ye8o6"]
+[ext_resource type="Texture2D" uid="uid://dfj8i47nbrge3" path="res://Assets/PNG/RightArrow.png" id="7_d5rlr"]
+[ext_resource type="Script" uid="uid://b2wuxcgifbr0d" path="res://Scripts/edit_handler.gd" id="8_1l7v0"]
+[ext_resource type="Script" uid="uid://bi17jr8r0egpr" path="res://Scripts/grid_draw.gd" id="8_ye8o6"]
+
+[node name="Chart_Editor" type="Control" unique_id=414182703]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1280.0
+offset_bottom = -720.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4lyk4")
+
+[node name="ChartReader" type="Node" parent="." unique_id=322949411]
+script = ExtResource("2_waa0i")
+arrows = Array[CompressedTexture2D]([ExtResource("4_2fxcd"), ExtResource("5_1l7v0"), ExtResource("6_ye8o6"), ExtResource("7_d5rlr")])
+
+[node name="GridDraw" type="Node2D" parent="." unique_id=1564107937]
+script = ExtResource("8_ye8o6")
+
+[node name="EditHandler" type="Node2D" parent="." unique_id=333415239]
+visible = false
+script = ExtResource("8_1l7v0")
+
+[node name="ArrowsPool" type="Node2D" parent="." unique_id=204670266]
+
+[node name="Start" type="ColorRect" parent="ArrowsPool" unique_id=609207540]
+custom_minimum_size = Vector2(336, 5)
+offset_left = 460.0
+offset_top = 50.0
+offset_right = 796.0
+offset_bottom = 55.0
+
+[node name="RepLine" type="Line2D" parent="ArrowsPool" unique_id=1551442234]
+unique_name_in_owner = true
+position = Vector2(460, 50)
+points = PackedVector2Array(0, 0, 336, 0)
+default_color = Color(1, 1, 0, 1)
+
+[node name="EventsPool" type="Node2D" parent="ArrowsPool" unique_id=343844103]
+unique_name_in_owner = true
+
+[node name="ColumnCanvas" type="CanvasLayer" parent="." unique_id=828943674]
+layer = -1
+
+[node name="ColumnsGroup" type="Control" parent="ColumnCanvas" unique_id=1003746722]
+modulate = Color(0.7666196, 0.76661956, 0.76661956, 0.39215687)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EventColumn" type="ColorRect" parent="ColumnCanvas/ColumnsGroup" unique_id=2091764247]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.0
+offset_top = -360.0
+offset_right = -206.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.41675538, 0.78536624, 0.8467346, 1)
+
+[node name="LeftColumn" type="ColorRect" parent="ColumnCanvas/ColumnsGroup" unique_id=26054684]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -360.0
+offset_right = -116.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0.7921569, 1)
+
+[node name="DownColumn" type="ColorRect" parent="ColumnCanvas/ColumnsGroup" unique_id=380094802]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -360.0
+offset_right = -26.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.42745098, 1, 1)
+
+[node name="UpColumn" type="ColorRect" parent="ColumnCanvas/ColumnsGroup" unique_id=403843297]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -360.0
+offset_right = 64.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 1, 0.20784314, 1)
+
+[node name="RightColumn" type="ColorRect" parent="ColumnCanvas/ColumnsGroup" unique_id=948417201]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 90.0
+offset_top = -360.0
+offset_right = 154.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.1254902, 0, 1)
+
+[node name="StartingLine" type="ColorRect" parent="ColumnCanvas" unique_id=1014564071]
+custom_minimum_size = Vector2(334, 5)
+offset_left = 460.0
+offset_top = 50.0
+offset_right = 794.0
+offset_bottom = 55.0
+color = Color(0.03137255, 0.31764707, 0.45882353, 1)
+
+[node name="Buttons" type="Control" parent="ColumnCanvas" unique_id=1341679193]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollPanel" type="PanelContainer" parent="ColumnCanvas/Buttons" unique_id=1501037156]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 92.0
+offset_right = 275.0
+offset_bottom = 255.0
+
+[node name="ScrollGroup" type="VBoxContainer" parent="ColumnCanvas/Buttons/ScrollPanel" unique_id=248992381]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ColumnCanvas/Buttons/ScrollPanel/ScrollGroup" unique_id=950967725]
+layout_mode = 2
+text = "Scroll Jumps"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hbox" type="HBoxContainer" parent="ColumnCanvas/Buttons/ScrollPanel/ScrollGroup" unique_id=1883531231]
+layout_mode = 2
+
+[node name="AddSubstract" type="VBoxContainer" parent="ColumnCanvas/Buttons/ScrollPanel/ScrollGroup/Hbox" unique_id=1153180125]
+layout_mode = 2
+
+[node name="Multiply" type="Button" parent="ColumnCanvas/Buttons/ScrollPanel/ScrollGroup/Hbox/AddSubstract" unique_id=1306161332]
+custom_minimum_size = Vector2(90, 77)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+action_mode = 0
+text = "*"
+
+[node name="More" type="Button" parent="ColumnCanvas/Buttons/ScrollPanel/ScrollGroup/Hbox/AddSubstract" unique_id=52214150]
+custom_minimum_size = Vector2(90, 77)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+action_mode = 0
+text = "+"
+
+[node name="Less" type="Button" parent="ColumnCanvas/Buttons/ScrollPanel/ScrollGroup/Hbox/AddSubstract" unique_id=23762066]
+custom_minimum_size = Vector2(90, 77)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "-"
+
+[node name="Divide" type="Button" parent="ColumnCanvas/Buttons/ScrollPanel/ScrollGroup/Hbox/AddSubstract" unique_id=449807786]
+custom_minimum_size = Vector2(90, 77)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "/"
+
+[node name="ScrollSize" type="Label" parent="ColumnCanvas/Buttons/ScrollPanel/ScrollGroup/Hbox" unique_id=1957163796]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_font_sizes/font_size = 60
+text = "50"
+
+[node name="SubdivisionsPanel" type="PanelContainer" parent="ColumnCanvas/Buttons" unique_id=1919697171]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 462.0
+offset_right = 275.0
+offset_bottom = 647.0
+
+[node name="Group" type="VBoxContainer" parent="ColumnCanvas/Buttons/SubdivisionsPanel" unique_id=982391560]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ColumnCanvas/Buttons/SubdivisionsPanel/Group" unique_id=1842878370]
+layout_mode = 2
+text = "Subdivisions"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hbox" type="HBoxContainer" parent="ColumnCanvas/Buttons/SubdivisionsPanel/Group" unique_id=1930251131]
+layout_mode = 2
+
+[node name="AddSubstract" type="VBoxContainer" parent="ColumnCanvas/Buttons/SubdivisionsPanel/Group/Hbox" unique_id=315755957]
+layout_mode = 2
+
+[node name="More" type="Button" parent="ColumnCanvas/Buttons/SubdivisionsPanel/Group/Hbox/AddSubstract" unique_id=251885783]
+custom_minimum_size = Vector2(90, 77)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+action_mode = 0
+text = "+"
+
+[node name="Less" type="Button" parent="ColumnCanvas/Buttons/SubdivisionsPanel/Group/Hbox/AddSubstract" unique_id=223871424]
+custom_minimum_size = Vector2(90, 77)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "-"
+
+[node name="SubdivsLabel" type="Label" parent="ColumnCanvas/Buttons/SubdivisionsPanel/Group/Hbox" unique_id=739263515]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_font_sizes/font_size = 60
+text = "4"
+
+[node name="NotePanel" type="PanelContainer" parent="ColumnCanvas/Buttons" unique_id=1746219930]
+layout_mode = 0
+offset_left = 974.0
+offset_top = 86.0
+offset_right = 1196.0
+offset_bottom = 271.0
+
+[node name="Group" type="VBoxContainer" parent="ColumnCanvas/Buttons/NotePanel" unique_id=1136524588]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ColumnCanvas/Buttons/NotePanel/Group" unique_id=954000931]
+layout_mode = 2
+text = "Note Edit"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hbox" type="HBoxContainer" parent="ColumnCanvas/Buttons/NotePanel/Group" unique_id=1153549751]
+layout_mode = 2
+
+[node name="AddSubstract" type="VBoxContainer" parent="ColumnCanvas/Buttons/NotePanel/Group/Hbox" unique_id=1050354916]
+layout_mode = 2
+
+[node name="More" type="Button" parent="ColumnCanvas/Buttons/NotePanel/Group/Hbox/AddSubstract" unique_id=486687625]
+custom_minimum_size = Vector2(90, 77)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+action_mode = 0
+text = "+"
+
+[node name="Less" type="Button" parent="ColumnCanvas/Buttons/NotePanel/Group/Hbox/AddSubstract" unique_id=1213113230]
+custom_minimum_size = Vector2(90, 77)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "-"
+
+[node name="NoteLen" type="Label" parent="ColumnCanvas/Buttons/NotePanel/Group/Hbox" unique_id=117072419]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 6
+theme_override_font_sizes/font_size = 60
+text = "0.0"
+
+[node name="EventPanel" type="PanelContainer" parent="ColumnCanvas/Buttons" unique_id=1797947269]
+layout_mode = 0
+offset_left = 974.0
+offset_top = 312.0
+offset_right = 1196.0
+offset_bottom = 497.0
+
+[node name="Group" type="VBoxContainer" parent="ColumnCanvas/Buttons/EventPanel" unique_id=942663661]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ColumnCanvas/Buttons/EventPanel/Group" unique_id=1069152040]
+layout_mode = 2
+text = "Event Edit"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Vbox" type="VBoxContainer" parent="ColumnCanvas/Buttons/EventPanel/Group" unique_id=774977600]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="EventType" type="OptionButton" parent="ColumnCanvas/Buttons/EventPanel/Group/Vbox" unique_id=1111678672]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 6
+item_count = 3
+popup/item_0/text = "Zoom"
+popup/item_0/id = 0
+popup/item_1/text = "Anim"
+popup/item_1/id = 1
+popup/item_2/text = "CameraMove"
+popup/item_2/id = 2
+
+[node name="Value" type="LineEdit" parent="ColumnCanvas/Buttons/EventPanel/Group/Vbox" unique_id=1623906057]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 6
+placeholder_text = "Value"
+
+[node name="Value2" type="LineEdit" parent="ColumnCanvas/Buttons/EventPanel/Group/Vbox" unique_id=170120832]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 6
+placeholder_text = "Value"
+
+[node name="SaveEvent" type="Button" parent="ColumnCanvas/Buttons/EventPanel/Group/Vbox" unique_id=1294232341]
+layout_mode = 2
+size_flags_vertical = 10
+text = "Save Event"
+
+[node name="MetaPanel" type="PanelContainer" parent="ColumnCanvas/Buttons" unique_id=951601396]
+layout_mode = 0
+offset_left = 976.0
+offset_top = 543.0
+offset_right = 1196.0
+offset_bottom = 672.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColumnCanvas/Buttons/MetaPanel" unique_id=1728126361]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ColumnCanvas/Buttons/MetaPanel/VBoxContainer" unique_id=2002319933]
+layout_mode = 2
+text = "Meta Data"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Selectname" type="OptionButton" parent="ColumnCanvas/Buttons/MetaPanel/VBoxContainer" unique_id=1540033843]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColumnCanvas/Buttons/MetaPanel/VBoxContainer" unique_id=1782151129]
+layout_mode = 2
+alignment = 1
+
+[node name="Load" type="Button" parent="ColumnCanvas/Buttons/MetaPanel/VBoxContainer/HBoxContainer" unique_id=1279489419]
+layout_mode = 2
+size_flags_vertical = 8
+text = "Load"
+
+[node name="Seconds" type="Label" parent="ColumnCanvas" unique_id=2052519338]
+offset_left = 813.0
+offset_top = 45.0
+offset_right = 853.0
+offset_bottom = 68.0
+
+[connection signal="button_down" from="ColumnCanvas/Buttons/ScrollPanel/ScrollGroup/Hbox/AddSubstract/Multiply" to="EditHandler" method="_on_multiply_button_down"]
+[connection signal="button_down" from="ColumnCanvas/Buttons/ScrollPanel/ScrollGroup/Hbox/AddSubstract/More" to="EditHandler" method="_on_more_button_down"]
+[connection signal="button_down" from="ColumnCanvas/Buttons/ScrollPanel/ScrollGroup/Hbox/AddSubstract/Less" to="EditHandler" method="_on_less_button_down"]
+[connection signal="button_down" from="ColumnCanvas/Buttons/ScrollPanel/ScrollGroup/Hbox/AddSubstract/Divide" to="EditHandler" method="_on_divide_button_down"]
+[connection signal="button_down" from="ColumnCanvas/Buttons/SubdivisionsPanel/Group/Hbox/AddSubstract/More" to="GridDraw" method="_on_more_button_down"]
+[connection signal="button_down" from="ColumnCanvas/Buttons/SubdivisionsPanel/Group/Hbox/AddSubstract/Less" to="GridDraw" method="_on_less_button_down"]
+[connection signal="button_down" from="ColumnCanvas/Buttons/NotePanel/Group/Hbox/AddSubstract/More" to="EditHandler" method="more_len"]
+[connection signal="button_down" from="ColumnCanvas/Buttons/NotePanel/Group/Hbox/AddSubstract/Less" to="EditHandler" method="less_len"]
+[connection signal="button_down" from="ColumnCanvas/Buttons/EventPanel/Group/Vbox/SaveEvent" to="EditHandler" method="save_new_event"]
+[connection signal="button_down" from="ColumnCanvas/Buttons/MetaPanel/VBoxContainer/HBoxContainer/Load" to="EditHandler" method="load_meta"]

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://diiixoau5jkks"]
+
+[ext_resource type="Script" uid="uid://qap0ar7nl46u" path="res://Scripts/rating.gd" id="1_xgskv"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ommtk"]
+font_size = 62
+
+[sub_resource type="LabelSettings" id="LabelSettings_wdx7m"]
+font_size = 40
+
+[node name="Rating" type="Node2D" unique_id=859602893]
+visible = false
+script = ExtResource("1_xgskv")
+
+[node name="Points" type="Label" parent="." unique_id=1877548573]
+offset_left = 36.0
+offset_top = 596.0
+offset_right = 213.0
+offset_bottom = 682.0
+text = "9"
+label_settings = SubResource("LabelSettings_ommtk")
+
+[node name="Accuracy" type="Label" parent="." unique_id=1429154710]
+offset_left = 1044.0
+offset_top = 285.0
+offset_right = 1179.0
+offset_bottom = 371.0
+text = "IDK"
+label_settings = SubResource("LabelSettings_ommtk")
+
+[node name="Ms" type="Label" parent="." unique_id=1282045046]
+offset_left = 1034.0
+offset_top = 403.0
+offset_right = 1114.0
+offset_bottom = 458.0
+text = "0.0"
+label_settings = SubResource("LabelSettings_wdx7m")
+
+[node name="Combo" type="Label" parent="." unique_id=139120489]
+offset_left = 1158.0
+offset_top = 403.0
+offset_right = 1198.0
+offset_bottom = 458.0
+text = "0"
+label_settings = SubResource("LabelSettings_wdx7m")

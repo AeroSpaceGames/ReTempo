@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b12afh6kn2kou"]
+
+[ext_resource type="Script" uid="uid://bd74i2q1343w" path="res://Scripts/GLOBAL/banana_bus.gd" id="1_kv1n3"]
+
+[node name="BananaBus" type="Node" unique_id=916415453]
+script = ExtResource("1_kv1n3")
+
+[node name="Song" type="AudioStreamPlayer" parent="." unique_id=1635401373]
+volume_db = -5.0

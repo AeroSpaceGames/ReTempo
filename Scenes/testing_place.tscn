@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://snmvag6r5ww8"]
+
+[ext_resource type="Script" uid="uid://bri8ojixwj73h" path="res://Scripts/testing_place.gd" id="1_drjqx"]
+[ext_resource type="PackedScene" uid="uid://j7rtb7ah1y52" path="res://Scenes/player_arrow.tscn" id="2_drjqx"]
+[ext_resource type="Script" uid="uid://dpn0y4vgca7n8" path="res://Scripts/chart_translator.gd" id="2_g0hl8"]
+[ext_resource type="PackedScene" uid="uid://bqru5ofx5x4gj" path="res://Scenes/playable_character.tscn" id="3_drjqx"]
+
+[sub_resource type="Animation" id="Animation_uk12q"]
+resource_name = "Bounce"
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(0.2, 1, 0.2, 1),
+"update": 0,
+"values": [Vector2(640, 360), Vector2(670, 390), Vector2(640, 360), Vector2(610, 390)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(0.2, 1, 0.2, 1),
+"update": 0,
+"values": [0.0, 0.017453292, 0.0, -0.01745329251994329]
+}
+
+[sub_resource type="Animation" id="Animation_1cc04"]
+resource_name = "Center"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(640, 360)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_krgjk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(640, 360)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_j7ssu"]
+resource_name = "Swing"
+length = 3.0000000000000004
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.5, 1, 1.5, 2, 2.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(670, 330), Vector2(685, 345), Vector2(670, 375), Vector2(610, 330), Vector2(595, 345), Vector2(625, 375)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j7ssu"]
+_data = {
+&"Bounce": SubResource("Animation_uk12q"),
+&"Center": SubResource("Animation_1cc04"),
+&"RESET": SubResource("Animation_krgjk"),
+&"Swing": SubResource("Animation_j7ssu")
+}
+
+[node name="Testing place" type="Node2D" unique_id=1680535878]
+script = ExtResource("1_drjqx")
+
+[node name="ChartTranslator" type="Node" parent="." unique_id=189292651]
+script = ExtResource("2_g0hl8")
+
+[node name="PlayerArrow" parent="." unique_id=986101676 instance=ExtResource("2_drjqx")]
+position = Vector2(400, 173)
+
+[node name="PlayerArrow2" parent="." unique_id=1205278525 instance=ExtResource("2_drjqx")]
+position = Vector2(550, 173)
+metadata/Dir = 1
+
+[node name="PlayerArrow3" parent="." unique_id=1288191496 instance=ExtResource("2_drjqx")]
+position = Vector2(700, 173)
+metadata/Dir = 2
+
+[node name="PlayerArrow4" parent="." unique_id=1810141502 instance=ExtResource("2_drjqx")]
+position = Vector2(850, 173)
+metadata/Dir = 3
+
+[node name="Playable_character" parent="." unique_id=558455391 instance=ExtResource("3_drjqx")]
+position = Vector2(608, 469)
+scale = Vector2(2, 2)
+
+[node name="ArrowsPool" type="Node2D" parent="." unique_id=223812108]
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1131702404]
+position = Vector2(0, 800)
+gizmo_extents = 50.0
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1003847483]
+position = Vector2(640, 360)
+ignore_rotation = false
+
+[node name="CameraMoves" type="AnimationPlayer" parent="." unique_id=1751919002]
+libraries/ = SubResource("AnimationLibrary_j7ssu")
+autoplay = &"Center"
+
+[node name="Selectname" type="OptionButton" parent="." unique_id=1048619447]
+unique_name_in_owner = true
+offset_right = 159.0
+offset_bottom = 31.0
+
+[node name="LoadButton" type="Button" parent="Selectname" unique_id=1778948072]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -40.5
+offset_top = 8.0
+offset_right = 18.5
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Load"
+
+[connection signal="button_down" from="Selectname/LoadButton" to="." method="_on_load_button_button_down"]

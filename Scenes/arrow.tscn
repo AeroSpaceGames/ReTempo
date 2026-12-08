@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://cc0iu8l5gfg20"]
+
+[ext_resource type="Script" uid="uid://bke0yge50vgec" path="res://Scripts/arrow.gd" id="1_h5x2m"]
+[ext_resource type="Texture2D" uid="uid://mb7xn5k8gbff" path="res://Testing/HoldLine.svg" id="2_c32fr"]
+[ext_resource type="Texture2D" uid="uid://4wiroce7rqlb" path="res://Assets/PNG/LeftArrow.png" id="2_yjaco"]
+[ext_resource type="Texture2D" uid="uid://bcbtlmal1wj4v" path="res://Assets/PNG/DownArrow.png" id="3_c32fr"]
+[ext_resource type="Texture2D" uid="uid://dtoh60lj26cnc" path="res://Testing/TailLine.svg" id="3_pu778"]
+[ext_resource type="Texture2D" uid="uid://cr08mcyaa1ony" path="res://Assets/PNG/UpArrow.png" id="4_pu778"]
+[ext_resource type="Texture2D" uid="uid://dfj8i47nbrge3" path="res://Assets/PNG/RightArrow.png" id="5_q1mns"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2u0bd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_yjaco")
+}],
+"loop": 1,
+"name": &"0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_c32fr")
+}],
+"loop": 1,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_pu778")
+}],
+"loop": 1,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_q1mns")
+}],
+"loop": 1,
+"name": &"3",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8w0r3"]
+size = Vector2(50, 104)
+
+[node name="Arrow" type="CharacterBody2D" unique_id=662720237 groups=["Notes"]]
+collision_mask = 0
+script = ExtResource("1_h5x2m")
+metadata/Dir = 0
+
+[node name="Body" type="Line2D" parent="." unique_id=1357202039]
+points = PackedVector2Array(0, 0, 0, 100)
+width = 40.0
+default_color = Color(0, 1, 0.20784314, 1)
+texture = ExtResource("2_c32fr")
+texture_mode = 1
+
+[node name="Tail" type="Sprite2D" parent="." unique_id=353254342]
+self_modulate = Color(0, 1, 0.20784314, 1)
+position = Vector2(0, 100)
+rotation = 1.5707964
+texture = ExtResource("3_pu778")
+offset = Vector2(12, 0)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1238823308]
+sprite_frames = SubResource("SpriteFrames_2u0bd")
+animation = &"3"
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=852757638]
+shape = SubResource("RectangleShape2D_8w0r3")
+debug_color = Color(0.47058824, 1, 0, 0.41960785)

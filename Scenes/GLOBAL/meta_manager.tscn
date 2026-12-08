@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c88hk76x0thgo"]
+
+[ext_resource type="Script" uid="uid://g22w6bjnfkdw" path="res://Scripts/metadata_handler.gd" id="1_7xnbm"]
+
+[node name="MetadataHandler" type="Node" unique_id=1237721533]
+script = ExtResource("1_7xnbm")

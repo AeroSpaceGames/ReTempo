@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://snmvag6r5ww8"]
+
+[ext_resource type="Script" uid="uid://bri8ojixwj73h" path="res://Scripts/testing_place.gd" id="1_drjqx"]
+[ext_resource type="PackedScene" uid="uid://j7rtb7ah1y52" path="res://Scenes/player_arrow.tscn" id="2_drjqx"]
+
+[node name="Testing place" type="Node2D" unique_id=1680535878]
+script = ExtResource("1_drjqx")
+
+[node name="PlayerArrow" parent="." unique_id=986101676 instance=ExtResource("2_drjqx")]
+position = Vector2(400, 173)
+
+[node name="PlayerArrow2" parent="." unique_id=1205278525 instance=ExtResource("2_drjqx")]
+position = Vector2(550, 173)
+metadata/Dir = 1
+
+[node name="PlayerArrow3" parent="." unique_id=1288191496 instance=ExtResource("2_drjqx")]
+position = Vector2(700, 173)
+metadata/Dir = 2
+
+[node name="PlayerArrow4" parent="." unique_id=1810141502 instance=ExtResource("2_drjqx")]
+position = Vector2(850, 173)
+metadata/Dir = 3

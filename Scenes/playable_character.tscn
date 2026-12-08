@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://bqru5ofx5x4gj"]
+
+[ext_resource type="Script" uid="uid://c8h6d20xxu3xr" path="res://Scripts/playable_character.gd" id="1_0gira"]
+[ext_resource type="Texture2D" uid="uid://bd8clvorpes1o" path="res://Testing/Player_0.svg" id="2_ggs38"]
+[ext_resource type="Texture2D" uid="uid://c40pnaxroha02" path="res://Testing/Player_1.svg" id="3_7ic8g"]
+[ext_resource type="Texture2D" uid="uid://xhpo5rka3l7h" path="res://Testing/Player_2.svg" id="4_is5n7"]
+[ext_resource type="Texture2D" uid="uid://c8ratbmwkvong" path="res://Testing/Player_down_0.svg" id="5_7ic8g"]
+[ext_resource type="Texture2D" uid="uid://cnmpvs8pvibaf" path="res://Testing/Player_down_1.svg" id="6_is5n7"]
+[ext_resource type="Texture2D" uid="uid://2js4q8xp4g6v" path="res://Testing/Player_left_0.svg" id="7_erjt3"]
+[ext_resource type="Texture2D" uid="uid://elp8t0wn2wvp" path="res://Testing/Player_right_0.svg" id="8_deu84"]
+[ext_resource type="Texture2D" uid="uid://bq6daa6820kaj" path="res://Testing/Player_left_1.svg" id="8_ho0jj"]
+[ext_resource type="Texture2D" uid="uid://c0327pg7tbqqr" path="res://Testing/Player_right_1.svg" id="9_ggs38"]
+[ext_resource type="Texture2D" uid="uid://t4svudxo1qyj" path="res://Testing/Player_spin_4.svg" id="11_mgddo"]
+[ext_resource type="Texture2D" uid="uid://1scunhlq0nd5" path="res://Testing/Player_spin_0.svg" id="12_erjt3"]
+[ext_resource type="Texture2D" uid="uid://d0vphh8a14mji" path="res://Testing/Player_spin_5.svg" id="13_ho0jj"]
+[ext_resource type="Texture2D" uid="uid://dfmthhfrveaxf" path="res://Testing/Player_spin_1.svg" id="14_jvc5l"]
+[ext_resource type="Texture2D" uid="uid://c8fvjr7urlgpb" path="res://Testing/Player_up_0.svg" id="14_mgddo"]
+[ext_resource type="Texture2D" uid="uid://bdygbad1uq5ic" path="res://Testing/Player_spin_6.svg" id="15_7j2ch"]
+[ext_resource type="Texture2D" uid="uid://c7nud4dijqwys" path="res://Testing/Player_up_1.svg" id="15_erjt3"]
+[ext_resource type="Texture2D" uid="uid://dqh4g6vvq2k10" path="res://Testing/Player_spin_2.svg" id="16_kmlv1"]
+[ext_resource type="Texture2D" uid="uid://v7enhvu5ncx5" path="res://Testing/Player_spin_7.svg" id="17_lhexm"]
+[ext_resource type="Texture2D" uid="uid://b0aat84m8txqq" path="res://Testing/Player_spin_3.svg" id="18_gpufy"]
+[ext_resource type="Texture2D" uid="uid://br3vay8d475s8" path="res://Testing/Ball5.svg" id="19_erjt3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h4t55"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_is5n7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_7ic8g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ggs38")
+}],
+"loop": 0,
+"name": &"beat",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_is5n7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_7ic8g")
+}],
+"loop": 0,
+"name": &"down",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ggs38")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_erjt3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ho0jj")
+}],
+"loop": 0,
+"name": &"left",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_ggs38")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_deu84")
+}],
+"loop": 0,
+"name": &"right",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_erjt3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_mgddo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_jvc5l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ho0jj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_kmlv1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_7j2ch")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_gpufy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_lhexm")
+}],
+"loop": 1,
+"name": &"spin",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_erjt3")
+}],
+"loop": 0,
+"name": &"stand_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_erjt3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_mgddo")
+}],
+"loop": 0,
+"name": &"up",
+"speed": 15.0
+}]
+
+[node name="Playable_character" type="Node2D" unique_id=558455391 groups=["Character"]]
+script = ExtResource("1_0gira")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=435463257]
+sprite_frames = SubResource("SpriteFrames_h4t55")
+animation = &"left"
+autoplay = "idle"
+frame = 1
+frame_progress = 1.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1679271307]
+
+[connection signal="animation_finished" from="Sprite" to="." method="_on_sprite_animation_finished"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

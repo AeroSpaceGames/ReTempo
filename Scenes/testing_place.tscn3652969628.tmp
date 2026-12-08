@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://snmvag6r5ww8"]
+
+[ext_resource type="Script" uid="uid://bri8ojixwj73h" path="res://Scripts/testing_place.gd" id="1_drjqx"]
+[ext_resource type="Script" uid="uid://cdfuwc6xhtxng" path="res://Scripts/chart_loader.gd" id="2_1cc04"]
+[ext_resource type="PackedScene" uid="uid://j7rtb7ah1y52" path="res://Scenes/player_arrow.tscn" id="2_drjqx"]
+[ext_resource type="Script" uid="uid://dpn0y4vgca7n8" path="res://Scripts/chart_translator.gd" id="2_g0hl8"]
+[ext_resource type="PackedScene" uid="uid://bqru5ofx5x4gj" path="res://Scenes/playable_character.tscn" id="3_drjqx"]
+
+[node name="Testing place" type="Node2D" unique_id=1680535878]
+script = ExtResource("1_drjqx")
+
+[node name="ChartLoader" type="Node" parent="." unique_id=1007105952]
+script = ExtResource("2_1cc04")
+metadata/_custom_type_script = "uid://cdfuwc6xhtxng"
+
+[node name="ChartTranslator" type="Node" parent="." unique_id=189292651]
+script = ExtResource("2_g0hl8")
+
+[node name="PlayerArrow" parent="." unique_id=986101676 instance=ExtResource("2_drjqx")]
+position = Vector2(400, 173)
+
+[node name="PlayerArrow2" parent="." unique_id=1205278525 instance=ExtResource("2_drjqx")]
+position = Vector2(550, 173)
+metadata/Dir = 1
+
+[node name="PlayerArrow3" parent="." unique_id=1288191496 instance=ExtResource("2_drjqx")]
+position = Vector2(700, 173)
+metadata/Dir = 2
+
+[node name="PlayerArrow4" parent="." unique_id=1810141502 instance=ExtResource("2_drjqx")]
+position = Vector2(850, 173)
+metadata/Dir = 3
+
+[node name="Playable_character" parent="." unique_id=558455391 instance=ExtResource("3_drjqx")]
+position = Vector2(186, 221)
+
+[node name="ArrowsPool" type="Node2D" parent="." unique_id=223812108]
